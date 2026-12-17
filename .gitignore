@@ -1,0 +1,47 @@
+# ===== NEVER upload: logins and saved browser sessions =====
+SES_Credential.xlsx
+SES_Credential*.xls*
+ariba_browser_profiles/
+.env
+*.env
+*.pem
+*.key
+secrets*
+config.local*
+
+# ===== NEVER upload: real company data (invoices, logsheets, POs) =====
+Logsheet2/
+Worksheets/
+json/
+Recheck.xlsx
+ses_status_cache.csv
+ses_status_changes.csv
+ariba_pager_debug_*.png
+*.csv
+*.xlsx
+*.xlsm
+*.xls
+*.zip
+
+# Keep ONLY anonymised sample files, put them in a folder called sample/
+!sample/
+!sample/**
+
+# ===== Python clutter =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+*.log
+
+# ===== Windows clutter =====
+Thumbs.db
+desktop.ini
+
+# ===== More private / generated things =====
+output/
+site_names.json
+Analysis/
+*.db
+*.sqlite

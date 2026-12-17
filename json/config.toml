@@ -1,0 +1,10 @@
+[client]
+# Hides the Deploy / Rerun / Settings toolbar so management sees a clean, view-only app.
+toolbarMode = "viewer"
+
+[theme]
+primaryColor = "#0e3d30"
+backgroundColor = "#f4f7f6"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#173c30"
+font = "sans serif"
