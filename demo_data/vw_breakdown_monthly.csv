@@ -1,39 +1,47 @@
 UID,Year,Month,Month Start,Breakdown Hours,Breakdown Events,Allowed Hours,Exceeded By Hours,Used %,Limit Status
+Ahemdabaad-XCMG Crawler Crane,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Ahemdabaad-XCMG Crawler Crane,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Ahemdabaad-XCMG Crawler Crane,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Ahemdabaad-XCMG Crawler Crane,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Ahemdabaad-XCMG Crawler Crane,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ahemdabaad-XCMG Crawler Crane,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Ananad-80 Ton XCMG,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Ananad-80 Ton XCMG,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Ananad-80 Ton XCMG,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Ananad-80 Ton XCMG,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Ananad-80 Ton XCMG,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ananad-80 Ton XCMG,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Ananad-80 Ton Zoom line,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Arakkonam-Fork Lift-35 Ton,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,11,2026-11-01,112.52,6,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Arakkonam-Reach Stacker-XCMG-1,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,9,2026-09-01,3.33,1,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Arakkonam-Reach Stacker-XCMG-2,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,12,2026-12-01,0.0,0,,,,Limit not set
+BMCT-SANY-8,2026,7,2026-07-01,0.0,0,,,,Limit not set
 BMCT-SANY-8,2026,8,2026-08-01,0.0,0,,,,Limit not set
 BMCT-SANY-8,2026,9,2026-09-01,0.0,0,,,,Limit not set
 BMCT-SANY-8,2026,10,2026-10-01,0.0,0,,,,Limit not set
 BMCT-SANY-8,2026,11,2026-11-01,0.0,0,,,,Limit not set
 BMCT-SANY-8,2026,12,2026-12-01,0.0,0,,,,Limit not set
+BMCT-SANY-9,2026,7,2026-07-01,0.0,0,,,,Limit not set
 BMCT-SANY-9,2026,8,2026-08-01,0.0,0,,,,Limit not set
 BMCT-SANY-9,2026,9,2026-09-01,0.0,0,,,,Limit not set
 BMCT-SANY-9,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -42,118 +50,94 @@ BMCT-SANY-9,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Cuttack-Reach Stacker,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Cuttack-Reach Stacker,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Cuttack-Reach Stacker,2026,11,2026-11-01,0.0,0,,,,Limit not set
+Ennore-Hyster-RS-03,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Ennore-Hyster-RS-03,2026,8,2026-08-01,32.13,4,,,,Limit not set
 Ennore-Hyster-RS-03,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Ennore-Hyster-RS-03,2026,10,2026-10-01,11.0,2,,,,Limit not set
 Ennore-Hyster-RS-03,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ennore-Hyster-RS-03,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Ennore-SANY-RS-02,2026,7,2026-07-01,16.67,3,,,,Limit not set
 Ennore-SANY-RS-02,2026,8,2026-08-01,47.58,5,,,,Limit not set
 Ennore-SANY-RS-02,2026,9,2026-09-01,9.5,2,,,,Limit not set
 Ennore-SANY-RS-02,2026,10,2026-10-01,20.67,3,,,,Limit not set
 Ennore-SANY-RS-02,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ennore-SANY-RS-02,2026,12,2026-12-01,0.0,0,,,,Limit not set
-HAZIRA-ECH-03,2026,8,2026-08-01,0.83,1,,,,Limit not set
-HAZIRA-ECH-03,2026,9,2026-09-01,0.0,0,,,,Limit not set
-HAZIRA-ECH-03,2026,10,2026-10-01,6.58,2,,,,Limit not set
-HAZIRA-ECH-03,2026,11,2026-11-01,0.0,0,,,,Limit not set
-HAZIRA-ECH-03,2026,12,2026-12-01,0.0,0,,,,Limit not set
-HAZIRA-ECH-2,2026,8,2026-08-01,13.08,7,,,,Limit not set
-HAZIRA-ECH-2,2026,9,2026-09-01,7.25,4,,,,Limit not set
-HAZIRA-ECH-2,2026,10,2026-10-01,4.67,4,,,,Limit not set
-HAZIRA-ECH-2,2026,11,2026-11-01,7.17,6,,,,Limit not set
-HAZIRA-ECH-2,2026,12,2026-12-01,32.25,11,,,,Limit not set
-HAZIRA-Fork Lift,2026,8,2026-08-01,0.0,0,,,,Limit not set
-HAZIRA-Fork Lift,2026,9,2026-09-01,0.0,0,,,,Limit not set
-HAZIRA-Fork Lift,2026,10,2026-10-01,0.0,0,,,,Limit not set
-HAZIRA-Fork Lift,2026,11,2026-11-01,0.0,0,,,,Limit not set
-HAZIRA-Fork Lift,2026,12,2026-12-01,0.0,0,,,,Limit not set
-HAZIRA-RST - 6 (HP-97683)-2023,2026,8,2026-08-01,30.67,8,,,,Limit not set
-HAZIRA-RST - 6 (HP-97683)-2023,2026,9,2026-09-01,8.83,3,,,,Limit not set
-HAZIRA-RST - 6 (HP-97683)-2023,2026,10,2026-10-01,24.92,7,,,,Limit not set
-HAZIRA-RST - 6 (HP-97683)-2023,2026,11,2026-11-01,5.08,3,,,,Limit not set
-HAZIRA-RST - 6 (HP-97683)-2023,2026,12,2026-12-01,13.83,7,,,,Limit not set
-HAZIRA-RST - 7 (6410)-2022,2026,8,2026-08-01,44.92,9,,,,Limit not set
-HAZIRA-RST - 7 (6410)-2022,2026,9,2026-09-01,33.25,7,,,,Limit not set
-HAZIRA-RST - 7 (6410)-2022,2026,10,2026-10-01,34.92,7,,,,Limit not set
-HAZIRA-RST - 7 (6410)-2022,2026,11,2026-11-01,12.5,7,,,,Limit not set
-HAZIRA-RST - 7 (6410)-2022,2026,12,2026-12-01,23.0,11,,,,Limit not set
-HAZIRA-RST - 8 - 2024,2026,8,2026-08-01,24.9,13,,,,Limit not set
-HAZIRA-RST - 8 - 2024,2026,9,2026-09-01,77.58,9,,,,Limit not set
-HAZIRA-RST - 8 - 2024,2026,10,2026-10-01,48.33,12,,,,Limit not set
-HAZIRA-RST - 8 - 2024,2026,11,2026-11-01,41.08,6,,,,Limit not set
-HAZIRA-RST - 8 - 2024,2026,12,2026-12-01,23.75,13,,,,Limit not set
-Hind Terminal-Kamlar-1-Dalpatpur,2026,8,2026-08-01,0.0,0,,,,Limit not set
+Hind Terminal-Kamlar-1-Dalpatpur,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,12,2026-12-01,0.0,0,,,,Limit not set
-Hind Terminal-Kamlar-2-Dalpatpur,2026,8,2026-08-01,0.0,0,,,,Limit not set
+Hind Terminal-Kamlar-2-Dalpatpur,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-2-Dalpatpur,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-2-Dalpatpur,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-2-Dalpatpur,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-2-Dalpatpur,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Hind Terminal-Kamlar-Dhirpur,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-Dhirpur,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-Dhirpur,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-Dhirpur,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-Dhirpur,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-Dhirpur,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Karjan-UCH,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Karjan-UCH,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Karjan-UCH,2026,9,2026-09-01,396.0,33,,,,Limit not set
 Karjan-UCH,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Karjan-UCH,2026,12,2026-12-01,0.0,0,,,,Limit not set
-KATNI-New Sany-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
-KATNI-New Sany-2025,2026,9,2026-09-01,0.0,0,,,,Limit not set
-KATNI-New Sany-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
-KATNI-New Sany-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
-KATNI-RSL-2008,2026,8,2026-08-01,0.0,0,,,,Limit not set
-KATNI-RSL-2008,2026,9,2026-09-01,0.0,0,,,,Limit not set
-KATNI-RSL-2008,2026,10,2026-10-01,0.0,0,,,,Limit not set
-KATNI-RSL-2008,2026,11,2026-11-01,0.0,0,,,,Limit not set
-KATNI-RSL-2008,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kattupalli-SANY-52,2026,7,2026-07-01,33.48,7,,,,Limit not set
 Kattupalli-SANY-52,2026,8,2026-08-01,18.42,6,,,,Limit not set
 Kattupalli-SANY-52,2026,9,2026-09-01,31.92,6,,,,Limit not set
 Kattupalli-SANY-52,2026,10,2026-10-01,33.42,4,,,,Limit not set
 Kattupalli-SANY-52,2026,11,2026-11-01,12.0,1,,,,Limit not set
 Kattupalli-SANY-52,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kattupalli-SANY-53,2026,7,2026-07-01,14.92,6,,,,Limit not set
 Kattupalli-SANY-53,2026,8,2026-08-01,22.55,8,,,,Limit not set
 Kattupalli-SANY-53,2026,9,2026-09-01,36.4,5,,,,Limit not set
 Kattupalli-SANY-53,2026,10,2026-10-01,9.0,1,,,,Limit not set
 Kattupalli-SANY-53,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kattupalli-SANY-53,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kattupalli-XCMG-54,2026,7,2026-07-01,76.62,7,,,,Limit not set
 Kattupalli-XCMG-54,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kattupalli-XCMG-54,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kattupalli-XCMG-54,2026,10,2026-10-01,91.58,9,,,,Limit not set
 Kattupalli-XCMG-54,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kattupalli-XCMG-54,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-Fork Lift-3 Ton,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-3 Ton,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-3 Ton,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-3 Ton,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-3 Ton,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-3 Ton,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-Fork Lift-35 Ton,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-35 Ton,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-35 Ton,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-35 Ton,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-35 Ton,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kishangarh-Fork Lift-35 Ton,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-RST-6-2018,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-RST-6-2018,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-RST-6-2018,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kishangarh-RST-6-2018,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Kishangarh-RST-6-2018,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kishangarh-RST-6-2018,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-RST-7-2018,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-RST-7-2018,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-RST-7-2018,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kishangarh-RST-7-2018,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Kishangarh-RST-7-2018,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kishangarh-RST-7-2018,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-Trailer-MH46-5668,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46-5668,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46-5668,2026,9,2026-09-01,0.0,0,,,,Limit not set
+Kishangarh-Trailer-MH46BF7890-2018,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF7890-2018,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF7890-2018,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF7890-2018,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF7890-2018,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF7890-2018,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Kishangarh-Trailer-MH46BF8473-2018,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF8473-2018,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Kishangarh-Trailer-MH46BF8473-2018,2026,9,2026-09-01,0.0,0,,,,Limit not set
+KOTA-25-26-SANY 6839,2026,7,2026-07-01,0.0,0,,,,Limit not set
 KOTA-25-26-SANY 6839,2026,8,2026-08-01,0.0,0,,,,Limit not set
 KOTA-25-26-SANY 6839,2026,9,2026-09-01,0.0,0,,,,Limit not set
 KOTA-25-26-SANY 6839,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -168,31 +152,26 @@ KOTA-25-26-Trailer 3431-Diesel,2026,10,2026-10-01,0.0,0,,,,Limit not set
 KOTA-25-26-Trailer 3431-Diesel,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Maharashtra-MAHARASHTRA-26,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Maharashtra-MAHARASHTRA-26,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Maharashtra-MAHARASHTRA-26,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Maharashtra-MAHARASHTRA-26,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Malanpur Gwalior-Hyster-3254-2013,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Malanpur Gwalior-Hyster-3254-2013,2026,8,2026-08-01,9.17,1,,,,Limit not set
 Malanpur Gwalior-Hyster-3254-2013,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Malanpur Gwalior-Hyster-3254-2013,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Malanpur Gwalior-Hyster-3254-2013,2026,11,2026-11-01,0.0,0,,,,Limit not set
+Malur-Hyster-18Ltr,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Malur-Hyster-18Ltr,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Malur-Hyster-18Ltr,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Malur-Hyster-18Ltr,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Malur-Hyster-18Ltr,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Malur-Hyster-18Ltr,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Malur-ITV-3286,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Malur-ITV-3286,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Malur-ITV-3286,2026,9,2026-09-01,0.0,0,,,,Limit not set
-Malur-ITV-3286,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Malur-ITV-3286,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Malur-ITV-3286,2026,12,2026-12-01,0.0,0,,,,Limit not set
-Malur-ITV-3287,2026,8,2026-08-01,0.0,0,,,,Limit not set
-Malur-ITV-3287,2026,9,2026-09-01,0.0,0,,,,Limit not set
-Malur-ITV-3287,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Malur-ITV-3287,2026,11,2026-11-01,0.0,0,,,,Limit not set
+Malur-XCMG-18Ltr,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Mandalgarh-Hyster-01,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Mandalgarh-Hyster-01,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Mandalgarh-Hyster-01,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Mandalgarh-Hyster-01,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -210,114 +189,126 @@ MLPM-SANY 4 R&D,2026,9,2026-09-01,0.0,0,,,,Limit not set
 MLPM-SANY 4 R&D,2026,10,2026-10-01,0.0,0,,,,Limit not set
 MLPM-SANY 4 R&D,2026,11,2026-11-01,0.0,0,,,,Limit not set
 MLPM-SANY 4 R&D,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Mundra-Kalmar-4,2026,7,2026-07-01,59.0,10,,,,Limit not set
 Mundra-Kalmar-4,2026,8,2026-08-01,23.92,12,,,,Limit not set
 Mundra-Kalmar-4,2026,9,2026-09-01,51.13,20,,,,Limit not set
 Mundra-Kalmar-4,2026,10,2026-10-01,46.18,15,,,,Limit not set
-Mundra-Kalmar-4,2026,11,2026-11-01,69.9,15,,,,Limit not set
+Mundra-Kalmar-4,2026,11,2026-11-01,39.07,10,,,,Limit not set
 Mundra-Kalmar-4,2026,12,2026-12-01,20.0,3,,,,Limit not set
+Mundra-Kalmar-5,2026,7,2026-07-01,64.6,15,,,,Limit not set
 Mundra-Kalmar-5,2026,8,2026-08-01,25.83,12,,,,Limit not set
 Mundra-Kalmar-5,2026,9,2026-09-01,37.67,16,,,,Limit not set
 Mundra-Kalmar-5,2026,10,2026-10-01,60.65,18,,,,Limit not set
-Mundra-Kalmar-5,2026,11,2026-11-01,24.23,6,,,,Limit not set
+Mundra-Kalmar-5,2026,11,2026-11-01,24.23,5,,,,Limit not set
 Mundra-Kalmar-5,2026,12,2026-12-01,7.5,5,,,,Limit not set
+Mundra-SANY 8 RnD-2026,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Mundra-SANY 8 RnD-2026,2026,8,2026-08-01,2.0,1,,,,Limit not set
 Mundra-SANY 8 RnD-2026,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Mundra-SANY 8 RnD-2026,2026,10,2026-10-01,8.15,2,,,,Limit not set
 Mundra-SANY 8 RnD-2026,2026,11,2026-11-01,14.0,2,,,,Limit not set
 Mundra-SANY 8 RnD-2026,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Mundra-Sany-1,2026,7,2026-07-01,93.5,22,,,,Limit not set
 Mundra-Sany-1,2026,8,2026-08-01,61.25,24,,,,Limit not set
 Mundra-Sany-1,2026,9,2026-09-01,48.83,24,,,,Limit not set
 Mundra-Sany-1,2026,10,2026-10-01,47.75,22,,,,Limit not set
 Mundra-Sany-1,2026,11,2026-11-01,43.0,21,,,,Limit not set
 Mundra-Sany-1,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Mundra-Sany-2,2026,7,2026-07-01,60.0,25,,,,Limit not set
 Mundra-Sany-2,2026,8,2026-08-01,52.0,21,,,,Limit not set
 Mundra-Sany-2,2026,9,2026-09-01,49.2,26,,,,Limit not set
 Mundra-Sany-2,2026,10,2026-10-01,76.0,30,,,,Limit not set
 Mundra-Sany-2,2026,11,2026-11-01,54.0,25,,,,Limit not set
-Mundra-Sany-2,2026,12,2026-12-01,31.5,16,,,,Limit not set
+Mundra-Sany-2,2026,12,2026-12-01,13.5,7,,,,Limit not set
+Mundra-Sany-3,2026,7,2026-07-01,18.92,5,,,,Limit not set
 Mundra-Sany-3,2026,8,2026-08-01,27.83,10,,,,Limit not set
 Mundra-Sany-3,2026,9,2026-09-01,34.52,13,,,,Limit not set
 Mundra-Sany-3,2026,10,2026-10-01,47.5,13,,,,Limit not set
 Mundra-Sany-3,2026,11,2026-11-01,11.5,6,,,,Limit not set
-Mundra-Sany-3,2026,12,2026-12-01,43.0,5,,,,Limit not set
+Mundra-Sany-3,2026,12,2026-12-01,19.0,1,,,,Limit not set
+Mundra-Sany-6,2026,7,2026-07-01,33.17,12,,,,Limit not set
 Mundra-Sany-6,2026,8,2026-08-01,49.6,22,,,,Limit not set
 Mundra-Sany-6,2026,9,2026-09-01,89.58,24,,,,Limit not set
 Mundra-Sany-6,2026,10,2026-10-01,161.47,26,,,,Limit not set
 Mundra-Sany-6,2026,11,2026-11-01,240.0,25,,,,Limit not set
 Mundra-Sany-6,2026,12,2026-12-01,11.8,5,,,,Limit not set
+Mundra-Sany-7,2026,7,2026-07-01,48.92,10,,,,Limit not set
 Mundra-Sany-7,2026,8,2026-08-01,46.42,23,,,,Limit not set
 Mundra-Sany-7,2026,9,2026-09-01,54.53,18,,,,Limit not set
 Mundra-Sany-7,2026,10,2026-10-01,32.6,13,,,,Limit not set
-Mundra-Sany-7,2026,11,2026-11-01,45.0,8,,,,Limit not set
-Mundra-Sany-7,2026,12,2026-12-01,31.67,10,,,,Limit not set
+Mundra-Sany-7,2026,11,2026-11-01,21.0,6,,,,Limit not set
+Mundra-Sany-7,2026,12,2026-12-01,16.67,8,,,,Limit not set
+Nagpur-SANY,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Nagpur-SANY,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Nagpur-SANY,2026,12,2026-12-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Lugong-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Lugong-2025,2026,9,2026-09-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Lugong-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Lugong-2025,2026,11,2026-11-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Lugong-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Sany-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Sany-2025,2026,9,2026-09-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Sany-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Sany-2025,2026,11,2026-11-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Sany-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Pali-XCMG,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Rachugnneri-Hyster-2011-GreenPanel,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Rachugnneri-Hyster-2011-GreenPanel,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Rachugnneri-Hyster-2011-GreenPanel,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Rachugnneri-Hyster-2011-GreenPanel,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Rachugnneri-Hyster-2011-GreenPanel,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Rachugnneri-Hyster-2011-GreenPanel,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Saradhana-Kamlar,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Saradhana-Kamlar,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Saradhana-Kamlar,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Saradhana-Kamlar,2026,10,2026-10-01,0.0,0,,,,Limit not set
+Satna-XCMG,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Satna-XCMG,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Satna-XCMG,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Satna-XCMG,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Satna-XCMG,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Satna-XCMG,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Sical-Hyster,2026,7,2026-07-01,46.27,16,,,,Limit not set
 Sical-Hyster,2026,8,2026-08-01,60.32,13,,,,Limit not set
 Sical-Hyster,2026,9,2026-09-01,15.42,7,,,,Limit not set
 Sical-Hyster,2026,10,2026-10-01,43.58,11,,,,Limit not set
 Sical-Hyster,2026,11,2026-11-01,46.63,14,,,,Limit not set
-Sical-Hyster,2026,12,2026-12-01,24.0,12,,,,Limit not set
+Sical-Hyster,2026,12,2026-12-01,22.0,11,,,,Limit not set
+Surat-50 Ton Crane-0235633H,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,10,2026-10-01,72.0,6,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Taloja-Hyster-NLO2Q4025-2017,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Taloja-Hyster-NLO2Q4025-2017,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Taloja-Hyster-NLO2Q4025-2017,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Taloja-Hyster-NLO2Q4025-2017,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Taloja-Hyster-NLO2Q4025-2017,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Taloja-Hyster-NLO2Q4025-2017,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Tumb-Fork Lift 1-2025,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 1-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 1-2025,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 1-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 1-2025,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 1-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Tumb-Fork Lift 2-2025,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 2-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 2-2025,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 2-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 2-2025,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Tumb-Fork Lift 2-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Vadodara-Tyre Mounted Crane-0238621H-2456,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238621H-2456,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238621H-2456,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238621H-2456,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238621H-2456,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Vadodara-Tyre Mounted Crane-0238621H-2456,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Vadodara-Tyre Mounted Crane-0238622H-2363,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238622H-2363,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238622H-2363,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238622H-2363,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-0238622H-2363,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Vadodara-Tyre Mounted Crane-0238622H-2363,2026,12,2026-12-01,0.0,0,,,,Limit not set
+Vadodara-Tyre Mounted Crane-2473,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-2473,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-2473,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Vadodara-Tyre Mounted Crane-2473,2026,10,2026-10-01,0.0,0,,,,Limit not set
