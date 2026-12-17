@@ -62,6 +62,27 @@ Ennore-SANY-RS-02,2026,9,2026-09-01,9.5,2,,,,Limit not set
 Ennore-SANY-RS-02,2026,10,2026-10-01,20.67,3,,,,Limit not set
 Ennore-SANY-RS-02,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ennore-SANY-RS-02,2026,12,2026-12-01,0.0,0,,,,Limit not set
+HAZIRA-ECH-03,2026,7,2026-07-01,10.17,2,,,,Limit not set
+HAZIRA-ECH-03,2026,8,2026-08-01,0.83,1,,,,Limit not set
+HAZIRA-ECH-03,2026,10,2026-10-01,6.58,2,,,,Limit not set
+HAZIRA-ECH-2,2026,7,2026-07-01,8.58,6,,,,Limit not set
+HAZIRA-ECH-2,2026,8,2026-08-01,13.08,7,,,,Limit not set
+HAZIRA-ECH-2,2026,10,2026-10-01,4.67,4,,,,Limit not set
+HAZIRA-Fork Lift,2026,7,2026-07-01,0.0,0,,,,Limit not set
+HAZIRA-Fork Lift,2026,8,2026-08-01,0.0,0,,,,Limit not set
+HAZIRA-Fork Lift,2026,10,2026-10-01,0.0,0,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,7,2026-07-01,38.08,11,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,8,2026-08-01,30.67,8,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,9,2026-09-01,8.83,3,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,10,2026-10-01,26.92,8,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,11,2026-11-01,5.08,3,,,,Limit not set
+HAZIRA-RST - 6 (HP-97683)-2023,2026,12,2026-12-01,11.83,6,,,,Limit not set
+HAZIRA-RST - 7 (6410)-2022,2026,7,2026-07-01,228.0,25,,,,Limit not set
+HAZIRA-RST - 7 (6410)-2022,2026,8,2026-08-01,44.92,9,,,,Limit not set
+HAZIRA-RST - 7 (6410)-2022,2026,10,2026-10-01,34.92,7,,,,Limit not set
+HAZIRA-RST - 8 - 2024,2026,7,2026-07-01,30.0,10,,,,Limit not set
+HAZIRA-RST - 8 - 2024,2026,8,2026-08-01,24.9,13,,,,Limit not set
+HAZIRA-RST - 8 - 2024,2026,10,2026-10-01,48.33,12,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Hind Terminal-Kamlar-1-Dalpatpur,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -243,8 +264,7 @@ Nagpur-SANY,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,10,2026-10-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Lugong-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Lugong-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Sany-2025,2026,8,2026-08-01,0.0,0,,,,Limit not set
-NATHDWARA-25-26-Sany-2025,2026,10,2026-10-01,0.0,0,,,,Limit not set
+NATHDWARA-25-26-Lugong-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
 NATHDWARA-25-26-Sany-2025,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,7,2026-07-01,0.0,0,,,,Limit not set
 Pali-XCMG,2026,8,2026-08-01,0.0,0,,,,Limit not set
