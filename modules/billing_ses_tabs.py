@@ -1310,8 +1310,7 @@ def render_ses_status(conn_str: str):
     ui_kit.inject_css()
     st.markdown('<div class="section-heading">📝 SES Status Update</div>', unsafe_allow_html=True)
     if not sys.platform.startswith("win"):
-        st.info("This tab runs only on the office Windows PC: it opens Microsoft Edge and signs in to "
-                "SAP Ariba. It is switched off in the online demo.")
+        _render_ses_online()
         return
     try:
         account_numbers = _available_account_numbers()
@@ -1432,9 +1431,34 @@ def render_ses_status(conn_str: str):
             "If your company policy prohibits browser automation, use an approved export workflow instead."
         )
 
+    _render_ses_results(account_labels)
+
+
+def _render_ses_online() -> None:
+    """Online copy (Streamlit Cloud): the cloud server cannot open Edge or sign in to Ariba, so this shows
+    the LAST data the office PC fetched, read-only. Publish.bat uploads it as demo_data/ses_status_cache.csv."""
+    csv_path = Path(__file__).resolve().parent.parent / "demo_data" / "ses_status_cache.csv"
+    try:
+        raw = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
+        data = _relabel_accounts(raw[EXPECTED_COLUMNS])
+    except Exception:
+        st.info("No SES data has been published yet. On the office PC, fetch the SES status and run Run ALL.bat "
+                "(or Publish.bat) to put the latest data here.")
+        return
+    st.caption("Read-only view of the latest SES data fetched on the office PC. Signing in to SAP Ariba "
+               "happens only there; it is switched off in the online copy.")
+    st.session_state["_ariba_ses_data"] = data
+    st.session_state["_ariba_ses_account_times"] = {}
+    labels = sorted(data["Account"].dropna().astype(str).unique().tolist())
+    _render_ses_results(labels, online=True)
+
+
+def _render_ses_results(account_labels, online: bool = False) -> None:
+    """Everything below the buttons: health cards, filters, KPI cards and the SES table."""
     data = st.session_state["_ariba_ses_data"].copy()
     if data.empty:
-        st.info(f"No SES data loaded yet. Click **Open all {len(account_numbers)} accounts and refresh SES status** to load it.")
+        st.info("No SES data published yet." if online else
+                f"No SES data loaded yet. Click **Open all {len(account_labels)} accounts and refresh SES status** to load it.")
         return
     data = _prepare_ses(data)
 
@@ -1445,13 +1469,12 @@ def render_ses_status(conn_str: str):
     with account_tabs[0]:
         st.caption(f"Combined records from {data['Account'].nunique()} account(s) · {len(data):,} service sheets")
         st.dataframe(data[EXPECTED_COLUMNS], use_container_width=True, hide_index=True)
-    for account_no, tab in zip(account_numbers, account_tabs[1:]):
-        label = _account_name(account_no)
+    for label, tab in zip(account_labels, account_tabs[1:]):
         with tab:
             account_data = data[data["Account"] == label]
             st.caption(f"{label} · {len(account_data):,} service sheet(s)")
             if account_data.empty:
-                st.info("No data loaded for this account yet. Open the account and refresh.")
+                st.info("No data for this account yet." if online else "No data loaded for this account yet. Open the account and refresh.")
             else:
                 st.dataframe(account_data[EXPECTED_COLUMNS], use_container_width=True, hide_index=True)
 
