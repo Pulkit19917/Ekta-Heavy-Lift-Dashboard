@@ -1557,9 +1557,21 @@ def render_monthly_summary():
             map_df["_dsl"] = _num(map_df, "Total Diesel Issued")
             site_map = map_df.groupby(["Mapped Site", "Latitude", "Longitude"], as_index=False).agg(
                 machines=("UID", "nunique"), hmr=("_hmr", "sum"), diesel=("_dsl", "sum"))
+            # machines of each site (for the site view that opens when a dot is clicked)
+            unit_df = (map_df.groupby(["Mapped Site", "UID"], as_index=False)
+                       .agg(hmr=("_hmr", "sum"), diesel=("_dsl", "sum")).sort_values(["Mapped Site", "UID"]))
+            units_by_site = {}
+            for _, u in unit_df.iterrows():
+                kind, icon, color = ui_kit.machine_kind(u["UID"])
+                units_by_site.setdefault(u["Mapped Site"], []).append({
+                    "uid": str(u["UID"]), "short": ui_kit.machine_short_name(u["UID"]),
+                    "kind": kind, "icon": icon, "color": color,
+                    "hmr": float(u["hmr"]), "diesel": float(u["diesel"]),
+                })
             points = [
                 {
                     "Site": r["Mapped Site"], "Latitude": r["Latitude"], "Longitude": r["Longitude"],
+                    "units": units_by_site.get(r["Mapped Site"], []),
                     "hover": (f"<b>{r['Mapped Site']}</b><br>Machines: {int(r['machines'])}"
                               f"<br>HMR: {r['hmr']:,.0f}<br>Diesel: {r['diesel']:,.0f} L"),
                 }
@@ -1568,7 +1580,7 @@ def render_monthly_summary():
             try:
                 with st.container(border=True):
                     ui_kit.render_fleet_map(points, height=520)
-                st.caption(f"{len(site_map)} city location(s) · hover a pin for machines, HMR and diesel. Pins that sit close together are spread slightly - a small dot and thin line mark the true location.")
+                st.caption(f"{len(site_map)} city location(s) · hover a pin for machines, HMR and diesel; click a pin to open the site and see its machines. Pins that sit close together are spread slightly - a small dot and thin line mark the true location.")
                 if unmapped_names:
                     with st.expander(f"📍 {len(unmapped_names)} site name(s) not on the map yet"):
                         st.write(", ".join(unmapped_names))

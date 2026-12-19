@@ -510,6 +510,29 @@ html,body{margin:0;height:100%;background:transparent;
 .legend .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:__PIN__;
   border:2px solid #fff;box-shadow:0 0 0 1px rgba(70,25,20,.35);vertical-align:-2px;margin-right:5px}
 #msg{padding:24px;color:#5c7069;font-size:14px}
+/* ---- site view: machine icons on the satellite map ---- */
+.mk-wrap{background:none;border:none}
+.mk{display:flex;flex-direction:column;align-items:center;width:124px}
+.mk .ic{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;transition:transform .12s}
+.mk:hover .ic{transform:scale(1.14)}
+.mk .cap{margin-top:3px;max-width:122px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(255,255,255,.96);color:__BRAND__;font-weight:700;font-size:10.5px;line-height:15px;
+  padding:0 6px;border-radius:8px;border:1px solid #d5dfda;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sitepanel{background:rgba(255,255,255,.97);border:1px solid #d5dfda;border-radius:12px;padding:10px 12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.3);min-width:190px;max-width:250px;font-size:12px;color:#3d544c}
+.sitepanel .back{display:inline-block;cursor:pointer;background:__BRAND__;color:#fff;border:none;border-radius:8px;
+  padding:6px 11px;font-weight:700;font-size:12px;margin-bottom:8px;font-family:inherit}
+.sitepanel .back:hover{opacity:.88}
+.sitepanel .ttl{font-size:15px;font-weight:800;color:__BRAND__;line-height:1.2}
+.sitepanel .cnt{font-size:12px;color:#5c7069;margin:2px 0 6px}
+.sitepanel .chip{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:1px 8px 1px 2px;
+  border-radius:11px;background:#f1f5f3;font-size:11px}
+.sitepanel .chip i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:50%;font-style:normal;font-size:11px}
+.sitepanel.compact{min-width:150px;max-width:160px;padding:8px 10px}
+.sitepanel.compact .chip,.sitepanel.compact .note{display:none}
+.sitepanel .note{font-size:10.5px;color:#7a8b85;margin-top:6px;line-height:1.35}
 </style></head>
 <body><div id="map"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -562,11 +585,12 @@ html,body{margin:0;height:100%;background:transparent;
   // =====================================================================
   //  STATES: shaded by number of machines, click = number of machines
   // =====================================================================
-  var legendDiv = null, stateLayer = null, stateCounts = [], maxCount = 0;
+  var legendDiv = null, stateLayer = null, stateCounts = [], maxCount = 0, lastLegend = 'loading';
 
   function renderLegend(state) {            // state: 'loading' | 'ok' | 'failed'
+    lastLegend = state;
     if (!legendDiv) { return; }
-    var h = '<div><span class="sw"></span><b>Site</b> - click a dot for its machines</div>';
+    var h = '<div><span class="sw"></span><b>Site</b> - click a dot to open the site</div>';
     if (state === 'ok') {
       h += '<div style="margin-top:3px"><b>Machines per state</b> - click a state</div>' +
            '<div class="bar"></div><div class="ends"><span>1</span><span>' + maxCount + '</span></div>';
@@ -576,7 +600,7 @@ html,body{margin:0;height:100%;background:transparent;
     legendDiv.innerHTML = h;
   }
   var legend = L.control({position: 'bottomleft'});
-  legend.onAdd = function () { legendDiv = L.DomUtil.create('div', 'legend'); renderLegend('loading'); return legendDiv; };
+  legend.onAdd = function () { legendDiv = L.DomUtil.create('div', 'legend'); renderLegend(lastLegend); return legendDiv; };
   legend.addTo(map);
 
   function nameOf(props) {
@@ -753,6 +777,7 @@ html,body{margin:0;height:100%;background:transparent;
   }
 
   function layout() {
+    if (siteMode) { return; }              // the site view is open: leave the fleet layers alone
     labelLayer.clearLayers();
     lineLayer.clearLayers();
     dotLayer.clearLayers();
@@ -773,7 +798,13 @@ html,body{margin:0;height:100%;background:transparent;
                     interactive: false}).addTo(lineLayer);
       }
       var m = L.marker(map.containerPointToLatLng([p.x, p.y]), {icon: dotIcon}).addTo(dotLayer);
-      m.bindPopup(popupHtml(p.d.name, p.d.machines));
+      if (p.d.units && p.d.units.length) {
+        m.bindTooltip(esc(p.d.name) + ' \u00b7 ' + p.d.machines + (p.d.machines === 1 ? ' machine' : ' machines'),
+                      {direction: 'top', offset: [0, -10]});
+        m.on('click', function () { openSite(p.d); });
+      } else {
+        m.bindPopup(popupHtml(p.d.name, p.d.machines));     // no machine list available: old behaviour
+      }
     });
 
     // name tags: never overlap each other or any dot
@@ -820,8 +851,167 @@ html,body{margin:0;height:100%;background:transparent;
     });
   }
 
+  // =====================================================================
+  //  SITE VIEW: click a dot -> the SAME map box zooms to that site (satellite) and shows
+  //  its machines as icons. "Back to fleet map" returns. Nothing reloads, no new tab.
+  //  Machines have no GPS of their own, so they are spaced around the site pin.
+  // =====================================================================
+  var SITE_ZOOM = 16;
+  var siteMode = false, siteLayer = null, siteTiles = null, sitePanel = null, siteTileErr = 0;
+  var SAT_SOURCES = [
+    {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+     opts: {maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagery &copy; Esri'}},
+    {url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+     opts: {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}}
+  ];
+  function useSatTiles(i) {
+    if (siteTiles) { map.removeLayer(siteTiles); }
+    siteTileErr = 0;
+    siteTiles = L.tileLayer(SAT_SOURCES[i].url, SAT_SOURCES[i].opts).addTo(map);
+    siteTiles.on('tileerror', function () {
+      siteTileErr++;
+      if (siteTileErr === 4 && i < SAT_SOURCES.length - 1) { useSatTiles(i + 1); }
+    });
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 0}); }
+  function unitPopup(u) {
+    return '<div class="pp"><div class="pp-t">' + esc(u.kind) + '</div>' +
+      '<div style="font-size:14px;font-weight:800;color:' + BRAND + ';margin:2px 0 4px">' + esc(u.uid) + '</div>' +
+      '<div class="pp-s">HMR: <b>' + fmt(u.hmr) + '</b> &nbsp;&middot;&nbsp; Diesel: <b>' + fmt(u.diesel) + ' L</b></div></div>';
+  }
+  function mPerPx(lat, z) { return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z); }
+
+  // Where each machine icon goes (pixels from the site pin). Every icon has an ideal spot on an ellipse
+  // around the pin; it gets the nearest FREE spot to that, so icons never sit on top of each other, the
+  // site pin, the side panel or the zoom buttons.
+  function arrange(n, W, H) {
+    var BW = 124, BH = 60, AX = 62, AY = 20;            // an icon + tag fills x-62..x+62, y-20..y+40
+    var small = W < 520, STEP = 12;
+    var two = n > 9, rx = Math.min(two ? 250 : 210, W / 2 - 90), ry = Math.min(two ? 150 : 128, H / 2 - 75);
+    rx = Math.max(rx, 60); ry = Math.max(ry, 50);
+    var inner = two ? Math.round(n * 0.4) : 0, ideal = [], i, k;
+    for (i = 0; i < n; i++) {
+      var inInner = i < inner, cnt = inInner ? inner : n - inner, idx = inInner ? i : i - inner;
+      var a = -Math.PI / 2 + (idx + (inInner ? 0.5 : 0)) * 2 * Math.PI / cnt, f = inInner ? 0.52 : 1;
+      ideal.push({x: rx * f * Math.cos(a), y: ry * f * Math.sin(a)});
+    }
+    var panelW = small ? 160 : 262, panelH = small ? 95 : 205;
+    var blocked = [                                                    // boxes: [x0, y0, x1, y1]
+      [-60, -16, 60, 36],                                              // the site pin and its name
+      [W / 2 - panelW, -H / 2, W / 2, -H / 2 + panelH],                // the side panel (top right)
+      [-W / 2, -H / 2, -W / 2 + 48, -H / 2 + 80]                       // zoom buttons (top left)
+    ];
+    var minX = -W / 2 + AX + 6, maxX = W / 2 - AX - 6, minY = -H / 2 + AY + 6, maxY = H / 2 - (BH - AY) - 6;
+    function overlap(x, y, b) {
+      var x0 = x - AX, y0 = y - AY;
+      return Math.min(x0 + BW, b[2]) - Math.max(x0, b[0]) > 0 && Math.min(y0 + BH, b[3]) - Math.max(y0, b[1]) > 0;
+    }
+    var placed = [], out = [];
+    for (i = 0; i < n; i++) {
+      var best = null, bd = 1e12;
+      for (var x = minX; x <= maxX; x += STEP) {
+        for (var y = minY; y <= maxY; y += STEP) {
+          var d2 = (x - ideal[i].x) * (x - ideal[i].x) + (y - ideal[i].y) * (y - ideal[i].y);
+          if (d2 >= bd) { continue; }
+          var ok = true;
+          for (k = 0; k < blocked.length && ok; k++) { if (overlap(x, y, blocked[k])) { ok = false; } }
+          for (k = 0; k < placed.length && ok; k++) {
+            if (Math.abs(x - placed[k].x) < BW - 2 && Math.abs(y - placed[k].y) < BH - 2) { ok = false; }
+          }
+          if (ok) { bd = d2; best = {x: x, y: y}; }
+        }
+      }
+      if (!best) { best = {x: Math.min(Math.max(ideal[i].x, minX), maxX), y: Math.min(Math.max(ideal[i].y, minY), maxY)}; }
+      placed.push(best); out.push(best);
+    }
+    return out;
+  }
+
+  function buildSite(d) {
+    var g = L.layerGroup(), n = d.units.length, mpp = mPerPx(d.lat, map.getZoom());
+    var size = map.getSize(), spots = arrange(n, size.x, size.y);
+    for (var idx = 0; idx < n; idx++) {
+      var u = d.units[idx];
+      var east = spots[idx].x * mpp, north = -spots[idx].y * mpp;
+      var lat = d.lat + north / 111320;
+      var lon = d.lon + east / (111320 * Math.cos(d.lat * Math.PI / 180));
+      L.polyline([[d.lat, d.lon], [lat, lon]], {color: '#ffffff', weight: 1.6, opacity: 0.75,
+                  dashArray: '4 5', interactive: false}).addTo(g);
+      var icon = L.divIcon({
+        className: 'mk-wrap',
+        html: '<div class="mk"><div class="ic" style="background:' + esc(u.color) + '">' + u.icon + '</div>' +
+              '<div class="cap">' + esc(u.short) + '</div></div>',
+        iconSize: [124, 64], iconAnchor: [62, 20], popupAnchor: [0, -16]
+      });
+      L.marker([lat, lon], {icon: icon, riseOnHover: true}).bindPopup(unitPopup(u)).addTo(g);
+    }
+    // the site itself: the red pin in the middle with its name underneath
+    L.marker([d.lat, d.lon], {icon: dotIcon, interactive: false, zIndexOffset: 400}).addTo(g);
+    var w = widthOf(d.name);
+    L.marker([d.lat, d.lon], {icon: L.divIcon({className: 'lbl', html: '<span>' + esc(d.name) + '</span>',
+                              iconSize: [w, LABEL_H], iconAnchor: [w / 2, -9]}),
+                              interactive: false, zIndexOffset: 400}).addTo(g);
+    return g;
+  }
+
+  function sitePanelHtml(d) {
+    var counts = {}, order = [];
+    d.units.forEach(function (u) {
+      if (!counts[u.kind]) { counts[u.kind] = {n: 0, icon: u.icon, color: u.color}; order.push(u.kind); }
+      counts[u.kind].n++;
+    });
+    var chips = order.map(function (k) {
+      return '<span class="chip"><i style="background:' + esc(counts[k].color) + '">' + counts[k].icon + '</i>' +
+             esc(k) + ' \u00d7 ' + counts[k].n + '</span>';
+    }).join('');
+    return '<button class="back" type="button">\u2190 Back to fleet map</button>' +
+           '<div class="ttl">' + esc(d.name) + '</div>' +
+           '<div class="cnt">' + d.units.length + (d.units.length === 1 ? ' machine' : ' machines') + ' on site</div>' +
+           chips +
+           '<div class="note">Click an icon for HMR and diesel. Machines are spaced around the site pin - ' +
+           'the dashboard has no GPS position for each machine.</div>';
+  }
+
+  function openSite(d) {
+    if (siteMode) { return; }
+    siteMode = true;
+    map.closePopup();
+    [lineLayer, dotLayer, labelLayer].forEach(function (g) { map.removeLayer(g); });
+    if (stateLayer) { map.removeLayer(stateLayer); }
+    if (tiles) { map.removeLayer(tiles); }
+    map.removeControl(legend);
+    useSatTiles(0);
+    map.setView([d.lat, d.lon], SITE_ZOOM, {animate: false});      // SITE_ZOOM: 17 = street level, 15 = whole area
+    siteLayer = buildSite(d).addTo(map);
+    sitePanel = L.control({position: 'topright'});
+    sitePanel.onAdd = function () {
+      var div = L.DomUtil.create('div', 'sitepanel' + (map.getSize().x < 520 ? ' compact' : ''));
+      div.innerHTML = sitePanelHtml(d);
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
+      div.querySelector('.back').addEventListener('click', closeSite);
+      return div;
+    };
+    sitePanel.addTo(map);
+  }
+
+  function closeSite() {
+    if (!siteMode) { return; }
+    siteMode = false;
+    map.closePopup();
+    if (siteLayer) { map.removeLayer(siteLayer); siteLayer = null; }
+    if (sitePanel) { map.removeControl(sitePanel); sitePanel = null; }
+    if (siteTiles) { map.removeLayer(siteTiles); siteTiles = null; }
+    if (tiles) { tiles.addTo(map); }
+    legend.addTo(map);
+    [lineLayer, dotLayer, labelLayer].forEach(function (g) { g.addTo(map); });
+    if (stateLayer) { stateLayer.addTo(map); stateLayer.bringToBack(); }
+    fit();
+  }
+
   function fit() {
     map.invalidateSize();
+    if (siteMode) { return; }
     if (DATA.length === 1) {
       map.setView([DATA[0].lat, DATA[0].lon], 7, {animate: false});
     } else {
@@ -841,6 +1031,42 @@ html,body{margin:0;height:100%;background:transparent;
 """
 
 
+# Machine type -> icon + colour, guessed from the machine's UID name (e.g. "HAZIRA-RST - 8 - 2024").
+# To change a rule or add a type, edit machine_kind() below - it is the only place.
+def machine_kind(uid) -> tuple:
+    """Return (type name, icon, colour) for a machine UID."""
+    s = re.sub(r"[-_()/]+", " ", str(uid).lower())
+    s = re.sub(r"\s+", " ", s)
+
+    def has(*words):
+        return any(re.search(r"\b" + w + r"\b", s) for w in words)
+
+    if has("trailer"):
+        return ("Trailer", "\U0001F69B", "#7c3aed")
+    if has("crane"):
+        return ("Crane", "\U0001F3D7\ufe0f", "#d97706")
+    if has("reach", "stacker", "rst", "rsl", "rs"):
+        return ("Reach stacker", "\U0001F69C", "#2563eb")
+    if has("fork", "forklift", "hyster", "lift"):
+        return ("Forklift", "\U0001F4E6", "#16a34a")
+    if has("itv", "ech", "kalmar", "kamlar", "uch"):
+        return ("Terminal tractor", "\U0001F69A", "#0891b2")
+    if re.search(r"ltr|tanker|bowser", s):
+        return ("Diesel bowser", "\u26FD", "#dc2626")
+    if has("ton"):
+        return ("Crane", "\U0001F3D7\ufe0f", "#d97706")
+    if has("sany", "xcmg"):
+        return ("Reach stacker", "\U0001F69C", "#2563eb")
+    return ("Machine", "\u2699\ufe0f", "#64748b")
+
+
+def machine_short_name(uid) -> str:
+    """UID without the site prefix, for the small tag under each icon."""
+    parts = str(uid).split("-", 1)
+    short = parts[1].strip() if len(parts) == 2 and parts[1].strip() else str(uid)
+    return re.sub(r"^\d{2}-\d{2}-", "", short)
+
+
 _MACHINES_IN_HOVER = re.compile(r"Machines?:\s*(\d+)", re.I)
 
 
@@ -853,8 +1079,16 @@ def _leaflet_html(points, height):
         else:                                   # older callers only put the count inside the hover text
             m = _MACHINES_IN_HOVER.search(hover)
             machines = int(m.group(1)) if m else 1
+        units = []
+        for u in (p.get("units") or []):
+            units.append({"uid": str(u.get("uid", "")), "short": str(u.get("short", u.get("uid", ""))),
+                          "kind": str(u.get("kind", "Machine")), "icon": str(u.get("icon", "\u2699\ufe0f")),
+                          "color": str(u.get("color", "#64748b")),
+                          "hmr": float(u.get("hmr") or 0), "diesel": float(u.get("diesel") or 0)})
+        if units:
+            machines = len(units)
         data.append({"name": str(p["Site"]), "lat": float(p["Latitude"]), "lon": float(p["Longitude"]),
-                     "machines": machines})
+                     "machines": machines, "units": units})
 
     inline = None
     try:
