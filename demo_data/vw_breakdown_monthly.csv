@@ -15,15 +15,7 @@ Ananad-80 Ton Zoom line,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,11,2026-11-01,0.0,0,,,,Limit not set
 Ananad-80 Ton Zoom line,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Arakkonam-Fork Lift-35 Ton,2026,8,2026-08-01,0.0,0,,,,Limit not set
-Arakkonam-Fork Lift-35 Ton,2026,9,2026-09-01,0.0,0,,,,Limit not set
-Arakkonam-Fork Lift-35 Ton,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Arakkonam-Fork Lift-35 Ton,2026,11,2026-11-01,112.52,6,,,,Limit not set
-Arakkonam-Fork Lift-35 Ton,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-1,2026,8,2026-08-01,0.0,0,,,,Limit not set
-Arakkonam-Reach Stacker-XCMG-1,2026,9,2026-09-01,3.33,1,,,,Limit not set
-Arakkonam-Reach Stacker-XCMG-1,2026,10,2026-10-01,0.0,0,,,,Limit not set
-Arakkonam-Reach Stacker-XCMG-1,2026,11,2026-11-01,0.0,0,,,,Limit not set
-Arakkonam-Reach Stacker-XCMG-1,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Arakkonam-Reach Stacker-XCMG-2,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -189,6 +181,7 @@ Malur-ITV-3287,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Malur-ITV-3287,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Malur-ITV-3287,2026,10,2026-10-01,0.0,0,,,,Limit not set
 Malur-ITV-3287,2026,11,2026-11-01,0.0,0,,,,Limit not set
+Malur-ITV-3287,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Malur-XCMG-18Ltr,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -214,7 +207,7 @@ MLPM-SANY 4 R&D,2026,12,2026-12-01,0.0,0,,,,Limit not set
 Mundra-Kalmar-4,2026,8,2026-08-01,23.92,12,,,,Limit not set
 Mundra-Kalmar-4,2026,9,2026-09-01,51.13,20,,,,Limit not set
 Mundra-Kalmar-4,2026,10,2026-10-01,46.18,15,,,,Limit not set
-Mundra-Kalmar-4,2026,11,2026-11-01,69.9,15,,,,Limit not set
+Mundra-Kalmar-4,2026,11,2026-11-01,71.9,15,,,,Limit not set
 Mundra-Kalmar-4,2026,12,2026-12-01,20.0,3,,,,Limit not set
 Mundra-Kalmar-5,2026,8,2026-08-01,25.83,12,,,,Limit not set
 Mundra-Kalmar-5,2026,9,2026-09-01,37.67,16,,,,Limit not set
@@ -235,12 +228,12 @@ Mundra-Sany-2,2026,8,2026-08-01,52.0,21,,,,Limit not set
 Mundra-Sany-2,2026,9,2026-09-01,49.2,26,,,,Limit not set
 Mundra-Sany-2,2026,10,2026-10-01,76.0,30,,,,Limit not set
 Mundra-Sany-2,2026,11,2026-11-01,54.0,25,,,,Limit not set
-Mundra-Sany-2,2026,12,2026-12-01,31.5,16,,,,Limit not set
+Mundra-Sany-2,2026,12,2026-12-01,33.5,17,,,,Limit not set
 Mundra-Sany-3,2026,8,2026-08-01,27.83,10,,,,Limit not set
 Mundra-Sany-3,2026,9,2026-09-01,34.52,13,,,,Limit not set
 Mundra-Sany-3,2026,10,2026-10-01,47.5,13,,,,Limit not set
 Mundra-Sany-3,2026,11,2026-11-01,11.5,6,,,,Limit not set
-Mundra-Sany-3,2026,12,2026-12-01,43.0,5,,,,Limit not set
+Mundra-Sany-3,2026,12,2026-12-01,45.0,6,,,,Limit not set
 Mundra-Sany-6,2026,8,2026-08-01,49.6,22,,,,Limit not set
 Mundra-Sany-6,2026,9,2026-09-01,89.58,24,,,,Limit not set
 Mundra-Sany-6,2026,10,2026-10-01,161.47,26,,,,Limit not set
@@ -250,7 +243,7 @@ Mundra-Sany-7,2026,8,2026-08-01,46.42,23,,,,Limit not set
 Mundra-Sany-7,2026,9,2026-09-01,54.53,18,,,,Limit not set
 Mundra-Sany-7,2026,10,2026-10-01,32.6,13,,,,Limit not set
 Mundra-Sany-7,2026,11,2026-11-01,45.0,8,,,,Limit not set
-Mundra-Sany-7,2026,12,2026-12-01,31.67,10,,,,Limit not set
+Mundra-Sany-7,2026,12,2026-12-01,33.67,11,,,,Limit not set
 Nagpur-SANY,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Nagpur-SANY,2026,10,2026-10-01,0.0,0,,,,Limit not set
@@ -288,7 +281,7 @@ Sical-Hyster,2026,8,2026-08-01,60.32,13,,,,Limit not set
 Sical-Hyster,2026,9,2026-09-01,15.42,7,,,,Limit not set
 Sical-Hyster,2026,10,2026-10-01,43.58,11,,,,Limit not set
 Sical-Hyster,2026,11,2026-11-01,46.63,14,,,,Limit not set
-Sical-Hyster,2026,12,2026-12-01,30.0,15,,,,Limit not set
+Sical-Hyster,2026,12,2026-12-01,34.0,17,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,8,2026-08-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,9,2026-09-01,0.0,0,,,,Limit not set
 Surat-50 Ton Crane-0235633H,2026,10,2026-10-01,72.0,6,,,,Limit not set
