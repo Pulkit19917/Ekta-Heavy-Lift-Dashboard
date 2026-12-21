@@ -530,6 +530,10 @@ html,body{margin:0;height:100%;background:transparent;
   border-radius:11px;background:#f1f5f3;font-size:11px}
 .sitepanel .chip i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
   border-radius:50%;font-style:normal;font-size:11px}
+.fs-ctl{border:none!important;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:8px!important;border-radius:4px}
+.fs-ctl a{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;cursor:pointer;
+  background:#fff;border-radius:4px;border:none!important}
+.fs-ctl a:hover{background:#f1f5f3}
 .sitepanel.compact{min-width:150px;max-width:160px;padding:8px 10px}
 .sitepanel.compact .chip,.sitepanel.compact .note{display:none}
 .sitepanel .note{font-size:10.5px;color:#7a8b85;margin-top:6px;line-height:1.35}
@@ -856,7 +860,7 @@ html,body{margin:0;height:100%;background:transparent;
   //  its machines as icons. "Back to fleet map" returns. Nothing reloads, no new tab.
   //  Machines have no GPS of their own, so they are spaced around the site pin.
   // =====================================================================
-  var SITE_ZOOM = 16;
+  var SITE_ZOOM = 16, curSite = null, lastSiteSize = null;
   var siteMode = false, siteLayer = null, siteTiles = null, sitePanel = null, siteTileErr = 0;
   var SAT_SOURCES = [
     {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -887,7 +891,8 @@ html,body{margin:0;height:100%;background:transparent;
   function arrange(n, W, H) {
     var BW = 124, BH = 60, AX = 62, AY = 20;            // an icon + tag fills x-62..x+62, y-20..y+40
     var small = W < 520, STEP = 12;
-    var two = n > 9, rx = Math.min(two ? 250 : 210, W / 2 - 90), ry = Math.min(two ? 150 : 128, H / 2 - 75);
+    var grow = Math.max(1, Math.min(W / 1000, H / 520, 1.8));        // a bigger box (full screen) spreads the icons wider
+    var two = n > 9, rx = Math.min((two ? 250 : 210) * grow, W / 2 - 90), ry = Math.min((two ? 150 : 128) * grow, H / 2 - 75);
     rx = Math.max(rx, 60); ry = Math.max(ry, 50);
     var inner = two ? Math.round(n * 0.4) : 0, ideal = [], i, k;
     for (i = 0; i < n; i++) {
@@ -899,7 +904,7 @@ html,body{margin:0;height:100%;background:transparent;
     var blocked = [                                                    // boxes: [x0, y0, x1, y1]
       [-60, -16, 60, 36],                                              // the site pin and its name
       [W / 2 - panelW, -H / 2, W / 2, -H / 2 + panelH],                // the side panel (top right)
-      [-W / 2, -H / 2, -W / 2 + 48, -H / 2 + 80]                       // zoom buttons (top left)
+      [-W / 2, -H / 2, -W / 2 + 48, -H / 2 + 125]                      // zoom + full-screen buttons (top left)
     ];
     var minX = -W / 2 + AX + 6, maxX = W / 2 - AX - 6, minY = -H / 2 + AY + 6, maxY = H / 2 - (BH - AY) - 6;
     function overlap(x, y, b) {
@@ -983,6 +988,7 @@ html,body{margin:0;height:100%;background:transparent;
     useSatTiles(0);
     map.setView([d.lat, d.lon], SITE_ZOOM, {animate: false});      // SITE_ZOOM: 17 = street level, 15 = whole area
     siteLayer = buildSite(d).addTo(map);
+    curSite = d; lastSiteSize = map.getSize();
     sitePanel = L.control({position: 'topright'});
     sitePanel.onAdd = function () {
       var div = L.DomUtil.create('div', 'sitepanel' + (map.getSize().x < 520 ? ' compact' : ''));
@@ -997,7 +1003,7 @@ html,body{margin:0;height:100%;background:transparent;
 
   function closeSite() {
     if (!siteMode) { return; }
-    siteMode = false;
+    siteMode = false; curSite = null;
     map.closePopup();
     if (siteLayer) { map.removeLayer(siteLayer); siteLayer = null; }
     if (sitePanel) { map.removeControl(sitePanel); sitePanel = null; }
@@ -1009,9 +1015,19 @@ html,body{margin:0;height:100%;background:transparent;
     fit();
   }
 
+  function relayoutSite() {                  // map box changed size: spread the machine icons again
+    if (!siteMode || !curSite) { return; }
+    var sz = map.getSize();
+    if (lastSiteSize && sz.x === lastSiteSize.x && sz.y === lastSiteSize.y) { return; }
+    lastSiteSize = sz;
+    map.setView([curSite.lat, curSite.lon], map.getZoom(), {animate: false});
+    if (siteLayer) { map.removeLayer(siteLayer); }
+    siteLayer = buildSite(curSite).addTo(map);
+  }
+
   function fit() {
     map.invalidateSize();
-    if (siteMode) { return; }
+    if (siteMode) { relayoutSite(); return; }
     if (DATA.length === 1) {
       map.setView([DATA[0].lat, DATA[0].lon], 7, {animate: false});
     } else {
@@ -1020,6 +1036,74 @@ html,body{margin:0;height:100%;background:transparent;
     }
     layout();
   }
+
+  // =====================================================================
+  //  FULL SCREEN button (under the zoom buttons). Uses the browser's full-screen mode; if the page
+  //  does not allow that, the map frame is stretched over the whole window instead. Esc exits.
+  // =====================================================================
+  var ICON_EXPAND = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2c3e36" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>';
+  var ICON_COMPRESS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2c3e36" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>';
+  var fsBtn = null, pseudoFull = false, pseudoCss = '';
+  function isFull() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement) || pseudoFull;
+  }
+  function fsUi() {
+    var on = isFull();
+    if (fsBtn) {
+      fsBtn.innerHTML = on ? ICON_COMPRESS : ICON_EXPAND;
+      fsBtn.title = on ? 'Exit full screen (Esc)' : 'Full screen';
+    }
+    setTimeout(function () { fit(); }, 150);        // the map box has a new size: redraw to fit it
+    setTimeout(function () { fit(); }, 500);
+  }
+  function pseudoEnter() {
+    try {
+      var f = window.frameElement;
+      if (!f) { return; }
+      pseudoCss = f.style.cssText;
+      [['position', 'fixed'], ['top', '0'], ['left', '0'], ['width', '100vw'], ['height', '100vh'],
+       ['z-index', '999999'], ['background', '#fff']].forEach(function (kv) { f.style.setProperty(kv[0], kv[1], 'important'); });
+      pseudoFull = true;
+      fsUi();
+    } catch (e) { /* the host page blocks it: nothing more we can do */ }
+  }
+  function enterFull() {
+    var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var r = req.call(el);
+        if (r && r.catch) { r.catch(pseudoEnter); }
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    pseudoEnter();
+  }
+  function exitFull() {
+    if (pseudoFull) {
+      try { window.frameElement.style.cssText = pseudoCss; } catch (e) { /* ignore */ }
+      pseudoFull = false;
+      fsUi();
+      return;
+    }
+    var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex) { ex.call(document); }
+  }
+  var fsCtl = L.control({position: 'topleft'});
+  fsCtl.onAdd = function () {
+    var div = L.DomUtil.create('div', 'leaflet-bar fs-ctl');
+    fsBtn = L.DomUtil.create('a', '', div);
+    fsBtn.href = '#'; fsBtn.title = 'Full screen'; fsBtn.setAttribute('role', 'button');
+    fsBtn.setAttribute('aria-label', 'Full screen'); fsBtn.innerHTML = ICON_EXPAND;
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.on(fsBtn, 'click', function (e) { L.DomEvent.preventDefault(e); if (isFull()) { exitFull(); } else { enterFull(); } });
+    return div;
+  };
+  fsCtl.addTo(map);
+  document.addEventListener('fullscreenchange', fsUi);
+  document.addEventListener('webkitfullscreenchange', fsUi);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pseudoFull) { exitFull(); } });
 
   map.on('zoomend', layout);
   window.addEventListener('resize', fit);
