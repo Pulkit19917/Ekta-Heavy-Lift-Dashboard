@@ -27,7 +27,9 @@ import ui_kit   # shared KPI cards / helpers (ui_kit.py, same folder)
 CACHE_SECONDS = 300      # SQL results are kept for 5 minutes (button reloads now)
 
 # ---- PO register (Excel) settings --------------------------------------
-# The PO register lives in the PARENT folder of this script's folder.
+# The PO register is searched in the project's Worksheets folder first, then in the project root.
+# Online (Streamlit Cloud) the Excel is NOT uploaded: Publish.bat publishes two small snapshots instead
+# (demo_data/po_limits.csv and demo_data/om_sites.csv), and those are used when no Excel file is found.
 PO_FILE_NAME    = ""                               # "" = auto-find, or type e.g. "PO_Register.xlsx"
 PO_UID_COLUMN   = "Machine"                        # PO column that matches the dashboard UID
 PO_LIMIT_COLUMN = "Monthly Breakdown Hour Allowed" # PO column holding the allowed hours
@@ -113,17 +115,26 @@ def _norm_key(x) -> str:
 
 
 def _po_candidates():
-    """Every PO-looking Excel file in the PARENT folder, newest first.
+    """Every PO-looking Excel file, newest first.
+    Looked for in Worksheets/ (where PO_Register.xlsx lives now) and then in the project root (the old place).
     (There can be more than one, e.g. the big 36-column PO master AND the small
     Machine / Monthly Breakdown Hour Allowed sheet, so we try them all.)"""
-    folder = Path(__file__).resolve().parent.parent
-    if PO_FILE_NAME:
-        p = folder / PO_FILE_NAME
-        return [p] if p.exists() else []
-    cands = [p for p in folder.glob("*.xls*")
-             if not p.name.startswith("~$")
-             and re.search(r"(^|[^a-z])po([^a-z]|$)", p.stem.lower())]
-    return sorted(cands, key=lambda p: p.stat().st_mtime, reverse=True)
+    folders = [Path(config.WORKSHEETS_DIR), Path(__file__).resolve().parent.parent]
+    found, seen = [], set()
+    for folder in folders:
+        if PO_FILE_NAME:
+            files = [folder / PO_FILE_NAME]
+        elif folder.is_dir():
+            files = [p for p in folder.glob("*.xls*")
+                     if not p.name.startswith("~$")
+                     and re.search(r"(^|[^a-z])po([^a-z]|$)", p.stem.lower())]
+        else:
+            files = []
+        for p in files:
+            if p.exists() and str(p.resolve()) not in seen:
+                seen.add(str(p.resolve()))
+                found.append(p)
+    return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
 def _clean_header(x) -> str:
@@ -136,10 +147,9 @@ def _is_limit_header(h: str) -> bool:
     return h == _clean_header(PO_LIMIT_COLUMN) or ("breakdown" in h and "allowed" in h)
 
 
-@st.cache_data(ttl=CACHE_SECONDS, show_spinner="Reading PO register ...")
-def load_po_limits(path_str: str, modified: float):
-    """Read one PO file: one row per machine -> allowed breakdown hours.
-    'modified' is only here so the cache refreshes when the Excel file is saved."""
+def _read_po_limits(path_str: str):
+    """Read one PO file: one row per machine -> allowed breakdown hours (plain function, no Streamlit,
+    so export_demo_data.py can use it too)."""
     import pandas as pd
 
     sheets = pd.read_excel(path_str, sheet_name=None, header=None, dtype=object)
@@ -179,8 +189,13 @@ def load_po_limits(path_str: str, modified: float):
     return out[["key", "Allowed Hours"]].reset_index(drop=True)
 
 
-@st.cache_data(ttl=CACHE_SECONDS, show_spinner="Reading O&M sites ...")
-def load_om_sites(path_str: str, modified: float):
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner="Reading PO register ...")
+def load_po_limits(path_str: str, modified: float):
+    """Cached read of one PO file. 'modified' is only here so the cache refreshes when the Excel is saved."""
+    return _read_po_limits(path_str)
+
+
+def _read_om_sites(path_str: str):
     """Site names from the O&M tab of one PO file, or None if the file has no such tab."""
     import pandas as pd
 
@@ -199,17 +214,56 @@ def load_om_sites(path_str: str, modified: float):
     raise ValueError(f"the tab '{sheet}' needs a column headed 'Site'")
 
 
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner="Reading O&M sites ...")
+def load_om_sites(path_str: str, modified: float):
+    return _read_om_sites(path_str)
+
+
+# ---- the online copy: small CSV snapshots made on the office PC by export_demo_data.py -------------
+def _snapshot_file(name: str):
+    import demo_data
+    p = demo_data.DEMO_DIR / name
+    return p if p.is_file() else None
+
+
+def _snapshot_po_limits():
+    """(table, caption) from demo_data/po_limits.csv, or (None, "") when it has not been published."""
+    import pandas as pd
+    p = _snapshot_file("po_limits.csv")
+    if p is None:
+        return None, ""
+    po = pd.read_csv(p)
+    po["Allowed Hours"] = pd.to_numeric(po["Allowed Hours"], errors="coerce")
+    po["key"] = po["key"].astype(str)
+    note = (f"Allowed hours from the PO register snapshot published on "
+            f"{pd.Timestamp(p.stat().st_mtime, unit='s'):%d-%b-%Y %H:%M} (refreshed each time Publish.bat runs).")
+    return po[["key", "Allowed Hours"]], note
+
+
+def _snapshot_om_sites():
+    """Site names from demo_data/om_sites.csv, or None when it has not been published."""
+    import pandas as pd
+    p = _snapshot_file("om_sites.csv")
+    if p is None:
+        return None
+    return [str(v).strip() for v in pd.read_csv(p)["Site"].dropna() if str(v).strip()]
+
+
 def _om_sites():
     """(site names, problem text). The first PO file that has the O&M tab wins."""
-    for cand in _po_candidates():
+    candidates = _po_candidates()
+    for cand in candidates:
         try:
             names = load_om_sites(str(cand), cand.stat().st_mtime)
         except Exception as e:
             return [], f"Could not read {cand.name}: {e}"
         if names is not None:
             return names, "" if names else f"The '{OM_SHEET_NAME}' tab in {cand.name} has no sites yet."
-    return [], (f"No tab named '{OM_SHEET_NAME}' found in a PO register in "
-                f"{Path(__file__).resolve().parent.parent}.")
+    if not candidates:                                   # online copy: use the published snapshot
+        names = _snapshot_om_sites()
+        if names is not None:
+            return names, "" if names else "The published O&M sites list is empty."
+    return [], (f"No tab named '{OM_SHEET_NAME}' found in a PO register in {config.WORKSHEETS_DIR}.")
 
 
 def _apply_po_limits(df):
@@ -219,22 +273,24 @@ def _apply_po_limits(df):
     import pandas as pd
 
     candidates = _po_candidates()
-    if not candidates:
-        st.warning("PO register not found in the parent folder "
-                   f"({Path(__file__).resolve().parent.parent}). "
-                   "Put the file there, or set PO_FILE_NAME at the top of analysis_tabs.py.")
-        return df, []
-
-    po, po_file, problems = None, None, []
+    po, po_note, problems = None, "", []
     for cand in candidates:                      # first file that has the right columns wins
         try:
             po = load_po_limits(str(cand), cand.stat().st_mtime)
-            po_file = cand
+            po_note = (f"Allowed hours read from **{cand.name}** "
+                       f"(last saved {pd.Timestamp(cand.stat().st_mtime, unit='s'):%d-%b-%Y %H:%M}).")
             break
         except Exception as e:
             problems.append(f"**{cand.name}**: {e}")
+    if po is None and not candidates:            # online copy: the Excel is not uploaded, use the snapshot
+        po, po_note = _snapshot_po_limits()
+        if po is None:
+            st.warning("PO register not found. Put PO_Register.xlsx in the project's Worksheets folder "
+                       f"({config.WORKSHEETS_DIR}). On the online copy, run Publish.bat on the office PC "
+                       "so that po_limits.csv is published.")
+            return df, []
     if po is None:
-        st.error("Could not use any PO file in the parent folder:\n\n" + "\n\n".join(problems))
+        st.error("Could not use any PO file:\n\n" + "\n\n".join(problems))
         return df, []
 
     limits = dict(zip(po["key"], po["Allowed Hours"]))
@@ -261,8 +317,7 @@ def _apply_po_limits(df):
         default="Within limit",
     )
 
-    st.caption(f"Allowed hours read from **{po_file.name}** "
-               f"(last saved {pd.Timestamp(po_file.stat().st_mtime, unit='s'):%d-%b-%Y %H:%M}).")
+    st.caption(po_note)
     unmatched = sorted(str(u) for u, v in uid_map.items() if pd.isna(v))
     return df, unmatched
 
@@ -630,7 +685,7 @@ def render_breakdown_limit(conn_str: str):
                           "Exceeded By Hours", "Used %"])
     df["Month Start"] = pd.to_datetime(df["Month Start"])
 
-    # allowed hours now come from the PO register Excel (parent folder)
+    # allowed hours come from the PO register (Excel on the PC, published snapshot online)
     df, unmatched = _apply_po_limits(df)
 
     if df["Allowed Hours"].isna().all():
