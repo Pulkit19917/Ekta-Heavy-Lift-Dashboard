@@ -1560,6 +1560,7 @@ def render_monthly_summary():
             # machines of each site (for the site view that opens when a dot is clicked)
             unit_df = (map_df.groupby(["Mapped Site", "UID"], as_index=False)
                        .agg(hmr=("_hmr", "sum"), diesel=("_dsl", "sum")).sort_values(["Mapped Site", "UID"]))
+            months_by_uid = ui_kit.machine_months(df, n=3)    # last 3 months of every machine, for the machine page
             units_by_site = {}
             for _, u in unit_df.iterrows():
                 kind, icon, color = ui_kit.machine_kind(u["UID"])
@@ -1567,6 +1568,7 @@ def render_monthly_summary():
                     "uid": str(u["UID"]), "short": ui_kit.machine_short_name(u["UID"]),
                     "kind": kind, "icon": icon, "color": color,
                     "hmr": float(u["hmr"]), "diesel": float(u["diesel"]),
+                    "months": months_by_uid.get(str(u["UID"]), []),
                 })
             points = [
                 {
@@ -1580,7 +1582,7 @@ def render_monthly_summary():
             try:
                 with st.container(border=True):
                     ui_kit.render_fleet_map(points, height=520)
-                st.caption(f"{len(site_map)} city location(s) · hover a pin for machines, HMR and diesel; click a pin to open the site and see its machines. Pins that sit close together are spread slightly - a small dot and thin line mark the true location.")
+                st.caption(f"{len(site_map)} city location(s) · hover a pin for machines, HMR and diesel; click a pin to open the site, then click a machine for its 3-month KPIs. Pins that sit close together are spread slightly - a small dot and thin line mark the true location.")
                 if unmapped_names:
                     with st.expander(f"📍 {len(unmapped_names)} site name(s) not on the map yet"):
                         st.write(", ".join(unmapped_names))

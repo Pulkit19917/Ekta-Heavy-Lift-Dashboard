@@ -530,6 +530,41 @@ html,body{margin:0;height:100%;background:transparent;
   border-radius:11px;background:#f1f5f3;font-size:11px}
 .sitepanel .chip i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
   border-radius:50%;font-style:normal;font-size:11px}
+.mm-back{position:fixed;inset:0;z-index:5000;background:rgba(8,30,24,.55);display:flex;align-items:center;
+  justify-content:center;padding:12px;box-sizing:border-box}
+.mm-card{background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);width:100%;max-width:600px;
+  max-height:100%;overflow:auto;color:#3d544c;font-size:13px}
+.mm-head{display:flex;align-items:center;gap:12px;padding:14px 16px 10px}
+.mm-ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;
+  border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);flex:none}
+.mm-kind{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6a7f77}
+.mm-uid{font-size:18px;font-weight:800;color:__BRAND__;line-height:1.2;word-break:break-word}
+.mm-x{margin-left:auto;border:none;background:#f1f5f3;border-radius:50%;width:32px;height:32px;font-size:20px;
+  line-height:1;cursor:pointer;color:#3d544c;flex:none}
+.mm-x:hover{background:#e0e9e5}
+.mm-tabs{display:flex;gap:6px;padding:0 16px;border-bottom:1px solid #e3ebe7;flex-wrap:wrap}
+.mm-tab{border:none;background:none;padding:9px 14px;font-size:13px;font-weight:700;color:#6a7f77;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-1px;font-family:inherit}
+.mm-tab:hover{color:__BRAND__}
+.mm-tab.on{color:__BRAND__;border-bottom-color:__BRAND__}
+.mm-tab small{font-weight:600;color:#9a6b00;margin-left:4px}
+.mm-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 16px 4px}
+.mm-kpi{border:1px solid #e3ebe7;border-radius:12px;padding:10px 12px;background:#fafcfb}
+.mm-kl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#6a7f77}
+.mm-kv{font-size:24px;font-weight:800;color:__BRAND__;line-height:1.25}
+.mm-kv.bad{color:#c62d4a}
+.mm-ks{font-size:11px;color:#6a7f77;min-height:15px}
+.mm-d{display:inline-block;font-size:11px;font-weight:700;color:#4a5f57}
+.mm-charts{display:flex;gap:8px;padding:6px 12px 2px;flex-wrap:wrap;justify-content:space-between}
+.mm-ch{flex:1 1 150px;min-width:140px;text-align:center}
+.mm-ct{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6a7f77;margin-top:6px}
+.mm-note{padding:6px 16px 14px;font-size:11px;color:#7a8b85;line-height:1.4}
+@media (max-height:640px){
+  .mm-head{padding:9px 14px 6px}.mm-ic{width:38px;height:38px;font-size:20px}.mm-uid{font-size:16px}
+  .mm-tab{padding:6px 12px}.mm-kpis{gap:8px;padding:10px 14px 2px}.mm-kpi{padding:6px 10px}
+  .mm-kv{font-size:20px;line-height:1.2}.mm-ks{min-height:13px}
+  .mm-charts{padding:2px 10px 0}.mm-ch svg{max-height:86px}.mm-ct{margin-top:2px}.mm-note{padding:4px 14px 9px}
+}
 .fs-ctl{border:none!important;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:8px!important;border-radius:4px}
 .fs-ctl a{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;cursor:pointer;
   background:#fff;border-radius:4px;border:none!important}
@@ -932,6 +967,94 @@ html,body{margin:0;height:100%;background:transparent;
     return out;
   }
 
+  // =====================================================================
+  //  MACHINE PAGE: click a machine icon -> a pop-up page with that machine's KPIs, average and diesel
+  //  for the last 3 months. One tab per month. Click the backdrop, the x, or press Esc to close.
+  // =====================================================================
+  var mm = null;
+  function closeMachine() { if (mm && mm.parentNode) { mm.parentNode.removeChild(mm); } mm = null; }
+  function nf(v, d) {
+    if (v === null || v === undefined || isNaN(v)) { return '\u2014'; }
+    return Number(v).toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function deltaChip(cur, prev, prevLabel, partial) {
+    if (partial) { return '<span class="mm-d">month in progress</span>'; }
+    if (cur === null || prev === null || prev === undefined || !(prev > 0)) { return ''; }
+    var pct = (cur - prev) / prev * 100;
+    return '<span class="mm-d">' + (pct >= 0 ? '\u25b2 ' : '\u25bc ') + Math.abs(pct).toFixed(1) + '% vs ' +
+           esc(prevLabel.slice(0, 3)) + '</span>';
+  }
+  function barChart(title, vals, labels, sel, dec) {
+    var n = vals.length, W = 170, H = 104, base = H - 20, top = 18;
+    var mx = Math.max.apply(null, vals.map(function (v) { return v > 0 ? v : 0; }).concat([0]));
+    var bw = Math.min(38, (W - (n + 1) * 10) / n), gap = (W - n * bw) / (n + 1), out = '';
+    for (var i = 0; i < n; i++) {
+      var h = (mx > 0 && vals[i] > 0) ? vals[i] / mx * (base - top) : 0, x = gap + i * (bw + gap), y = base - h;
+      out += '<g class="bar" data-i="' + i + '" style="cursor:pointer">' +
+        '<rect x="' + x + '" y="' + (h > 0 ? y : base - 2) + '" width="' + bw + '" height="' + (h > 0 ? h : 2) + '" rx="4" ' +
+        'fill="' + (i === sel ? BRAND : '#b9cdc5') + '"/>' +
+        '<text x="' + (x + bw / 2) + '" y="' + ((h > 0 ? y : base - 2) - 4) + '" text-anchor="middle" font-size="10.5" ' +
+        'font-weight="700" fill="' + (i === sel ? BRAND : '#6a7f77') + '">' + nf(vals[i], dec) + '</text>' +
+        '<text x="' + (x + bw / 2) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="#6a7f77">' +
+        esc(labels[i].slice(0, 3)) + '</text></g>';
+    }
+    return '<div class="mm-ch"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:190px">' + out +
+           '</svg><div class="mm-ct">' + esc(title) + '</div></div>';
+  }
+  function openMachine(u, site) {
+    closeMachine();
+    var months = u.months || [];
+    if (!months.length) { return; }
+    var sel = months.length - 1;                       // opens on the latest month
+    var isKm = !!months[0].isKm, labels = months.map(function (m) { return m.label; });
+    var avgUnit = isKm ? 'km/L' : 'L/hr', mainName = isKm ? 'Distance (km)' : 'HMR (hrs)';
+    mm = document.createElement('div');
+    mm.className = 'mm-back';
+    document.body.appendChild(mm);
+    function draw() {
+      var m = months[sel], prev = sel > 0 ? months[sel - 1] : null;
+      var main = isKm ? m.kmr : m.hmr, pmain = prev ? (isKm ? prev.kmr : prev.hmr) : null;
+      var tabs = months.map(function (x, i) {
+        return '<button type="button" class="mm-tab' + (i === sel ? ' on' : '') + '" data-i="' + i + '">' +
+               esc(x.label) + (x.partial ? '<small>so far</small>' : '') + '</button>';
+      }).join('');
+      var avgSub = m.avg === null ? 'no average yet' :
+                   (m.avgSrc === 'calc' ? 'estimate: ' + (isKm ? 'km \u00f7 diesel' : 'diesel \u00f7 HMR') : 'dashboard average');
+      var bdBad = m.bd !== null && m.bd > 0;
+      var kpis =
+        '<div class="mm-kpi"><div class="mm-kl">' + mainName + '</div><div class="mm-kv">' + nf(main, isKm ? 0 : 0) + '</div>' +
+          '<div class="mm-ks">' + deltaChip(main, pmain, prev ? prev.label : '', m.partial) + '</div></div>' +
+        '<div class="mm-kpi"><div class="mm-kl">Diesel issued (L)</div><div class="mm-kv">' + nf(m.diesel, 0) + '</div>' +
+          '<div class="mm-ks">' + deltaChip(m.diesel, prev ? prev.diesel : null, prev ? prev.label : '', m.partial) + '</div></div>' +
+        '<div class="mm-kpi"><div class="mm-kl">Average (' + avgUnit + ')</div><div class="mm-kv">' + nf(m.avg, 2) + '</div>' +
+          '<div class="mm-ks">' + avgSub + '</div></div>' +
+        '<div class="mm-kpi"><div class="mm-kl">Breakdown (hrs)</div><div class="mm-kv' + (bdBad ? ' bad' : '') + '">' +
+          nf(m.bd, 1) + '</div><div class="mm-ks">' + (bdBad ? 'machine was down' : (m.bd === null ? '' : 'no breakdown')) + '</div></div>';
+      var charts =
+        barChart('Diesel issued (L)', months.map(function (x) { return x.diesel; }), labels, sel, 0) +
+        barChart(mainName, months.map(function (x) { return isKm ? x.kmr : x.hmr; }), labels, sel, 0) +
+        barChart('Average (' + avgUnit + ')', months.map(function (x) { return x.avg; }), labels, sel, 1);
+      mm.innerHTML = '<div class="mm-card" role="dialog" aria-label="' + esc(u.uid) + '">' +
+        '<div class="mm-head"><div class="mm-ic" style="background:' + esc(u.color) + '">' + u.icon + '</div>' +
+        '<div><div class="mm-kind">' + esc(u.kind) + ' \u00b7 ' + esc(site ? site.name : '') + '</div>' +
+        '<div class="mm-uid">' + esc(u.uid) + '</div></div><button type="button" class="mm-x" aria-label="Close">\u00d7</button></div>' +
+        '<div class="mm-tabs">' + tabs + '</div>' +
+        '<div class="mm-kpis">' + kpis + '</div>' +
+        '<div class="mm-charts">' + charts + '</div>' +
+        '<div class="mm-note">Last ' + months.length + ' months in the data. Click a tab or a bar to switch month. ' +
+        'An estimate is diesel issued divided by running ' + (isKm ? 'distance' : 'hours') + ', shown while the dashboard average is not ready yet.</div></div>';
+      mm.querySelector('.mm-x').addEventListener('click', closeMachine);
+      [].forEach.call(mm.querySelectorAll('.mm-tab, .bar'), function (el) {
+        el.addEventListener('click', function () { sel = parseInt(el.getAttribute('data-i'), 10); draw(); });
+      });
+    }
+    mm.addEventListener('click', function (e) { if (e.target === mm) { closeMachine(); } });
+    draw();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mm) { closeMachine(); e.preventDefault(); }
+  });
+
   function buildSite(d) {
     var g = L.layerGroup(), n = d.units.length, mpp = mPerPx(d.lat, map.getZoom());
     var size = map.getSize(), spots = arrange(n, size.x, size.y);
@@ -948,7 +1071,12 @@ html,body{margin:0;height:100%;background:transparent;
               '<div class="cap">' + esc(u.short) + '</div></div>',
         iconSize: [124, 64], iconAnchor: [62, 20], popupAnchor: [0, -16]
       });
-      L.marker([lat, lon], {icon: icon, riseOnHover: true}).bindPopup(unitPopup(u)).addTo(g);
+      var mk = L.marker([lat, lon], {icon: icon, riseOnHover: true}).addTo(g);
+      if (u.months && u.months.length) {
+        mk.on('click', (function (unit) { return function () { openMachine(unit, d); }; })(u));
+      } else {
+        mk.bindPopup(unitPopup(u));                       // no monthly figures available: small popup
+      }
     }
     // the site itself: the red pin in the middle with its name underneath
     L.marker([d.lat, d.lon], {icon: dotIcon, interactive: false, zIndexOffset: 400}).addTo(g);
@@ -1003,7 +1131,7 @@ html,body{margin:0;height:100%;background:transparent;
 
   function closeSite() {
     if (!siteMode) { return; }
-    siteMode = false; curSite = null;
+    siteMode = false; curSite = null; closeMachine();
     map.closePopup();
     if (siteLayer) { map.removeLayer(siteLayer); siteLayer = null; }
     if (sitePanel) { map.removeControl(sitePanel); sitePanel = null; }
@@ -1103,7 +1231,7 @@ html,body{margin:0;height:100%;background:transparent;
   fsCtl.addTo(map);
   document.addEventListener('fullscreenchange', fsUi);
   document.addEventListener('webkitfullscreenchange', fsUi);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pseudoFull) { exitFull(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pseudoFull && !e.defaultPrevented) { exitFull(); } });
 
   map.on('zoomend', layout);
   window.addEventListener('resize', fit);
@@ -1151,6 +1279,47 @@ def machine_short_name(uid) -> str:
     return re.sub(r"^\d{2}-\d{2}-", "", short)
 
 
+def machine_months(df, n: int = 3, today=None) -> dict:
+    """{UID: [one dict per month]} for the latest n months in the monthly summary (oldest first).
+
+    Each month dict: label, partial (month still running), hmr, kmr, diesel, avg, avgSrc ('dash' = the
+    dashboard's own average, 'calc' = worked out here), breakdown (hours).  Missing numbers are None.
+    Machines that run on kilometres (trailers) get an 'isKm' flag and their average is km per litre."""
+    import pandas as pd
+
+    def num(v):
+        v = pd.to_numeric(v, errors="coerce")
+        return None if pd.isna(v) else float(v)
+
+    d = df.copy()
+    d["Month Start"] = pd.to_datetime(d["Month Start"])
+    months = sorted(d["Month Start"].unique())[-n:]
+    now = pd.Timestamp(today) if today is not None else pd.Timestamp.today()
+    key = d.assign(_k=d["UID"].astype(str)).set_index(["_k", "Month Start"])
+    key = key[~key.index.duplicated(keep="last")]
+    out = {}
+    for uid in d["UID"].astype(str).unique():
+        rows = []
+        for m in months:
+            r = key.loc[(uid, m)] if (uid, m) in key.index else None
+            get = (lambda c: num(r[c]) if (r is not None and c in r.index) else None)
+            rows.append({"label": pd.Timestamp(m).strftime("%b-%Y"),
+                         "partial": bool(pd.Timestamp(m).year == now.year and pd.Timestamp(m).month == now.month),
+                         "hmr": get("Total HMR"), "kmr": get("Total KMR"), "diesel": get("Total Diesel Issued"),
+                         "lph": get("Avg Diesel LPH"), "kmpl": get("Avg KMPL"), "bd": get("Breakdown Hours")})
+        is_km = (sum((x["kmr"] or 0) for x in rows) > 0) and (sum((x["hmr"] or 0) for x in rows) == 0)
+        for x in rows:
+            lph, kmpl = x.pop("lph"), x.pop("kmpl")
+            dsl, hmr, kmr = x["diesel"] or 0, x["hmr"] or 0, x["kmr"] or 0
+            if is_km:
+                avg, src = (kmpl, "dash") if (kmpl or 0) > 0 else ((kmr / dsl, "calc") if kmr > 0 and dsl > 0 else (None, None))
+            else:
+                avg, src = (lph, "dash") if (lph or 0) > 0 else ((dsl / hmr, "calc") if hmr > 0 and dsl > 0 else (None, None))
+            x["avg"], x["avgSrc"], x["isKm"] = avg, src, is_km
+        out[uid] = rows
+    return out
+
+
 _MACHINES_IN_HOVER = re.compile(r"Machines?:\s*(\d+)", re.I)
 
 
@@ -1168,7 +1337,8 @@ def _leaflet_html(points, height):
             units.append({"uid": str(u.get("uid", "")), "short": str(u.get("short", u.get("uid", ""))),
                           "kind": str(u.get("kind", "Machine")), "icon": str(u.get("icon", "\u2699\ufe0f")),
                           "color": str(u.get("color", "#64748b")),
-                          "hmr": float(u.get("hmr") or 0), "diesel": float(u.get("diesel") or 0)})
+                          "hmr": float(u.get("hmr") or 0), "diesel": float(u.get("diesel") or 0),
+                          "months": list(u.get("months") or [])})
         if units:
             machines = len(units)
         data.append({"name": str(p["Site"]), "lat": float(p["Latitude"]), "lon": float(p["Longitude"]),
