@@ -147,6 +147,15 @@ def _is_limit_header(h: str) -> bool:
     return h == _clean_header(PO_LIMIT_COLUMN) or ("breakdown" in h and "allowed" in h)
 
 
+def _merge_repeated_headers(body):
+    """A header can repeat once it is lower-cased: your register has 'Machine' (column A, the UID) AND
+    'MACHINE' (column F, the machine type), and a few blank columns. pandas then hands back a 2-column
+    table instead of one column and the read fails ('expected 1, got 2').
+    Keep ONE column per header name: the LEFT-MOST one (column A is the UID; column F is something else,
+    so it must never fill gaps in A)."""
+    return body.loc[:, ~body.columns.duplicated(keep="first")]
+
+
 def _read_po_limits(path_str: str):
     """Read one PO file: one row per machine -> allowed breakdown hours (plain function, no Streamlit,
     so export_demo_data.py can use it too)."""
@@ -163,7 +172,7 @@ def _read_po_limits(path_str: str):
             if any(_is_limit_header(c) for c in cells) and _clean_header(PO_UID_COLUMN) in cells:
                 body = raw.iloc[i + 1:].copy()
                 body.columns = cells
-                frames.append(body)
+                frames.append(_merge_repeated_headers(body))
                 break
     if not frames:
         raise ValueError(f"needs the columns '{PO_UID_COLUMN}' and '{PO_LIMIT_COLUMN}' in one header row. "
