@@ -4,7 +4,7 @@ Ahemdabaad-XCMG Crawler Crane,2026,8,2026-08-01,55.0,,335.0,23.0,,0.0,0:00:00,No
 Ahemdabaad-XCMG Crawler Crane,2026,9,2026-09-01,74.0,,483.0,53.67,,0.0,0:00:00,Not mapped,9.0,483.0
 Ahemdabaad-XCMG Crawler Crane,2026,10,2026-10-01,90.0,,550.0,46.0,,0.0,0:00:00,Not mapped,5.0,230.0
 Ahemdabaad-XCMG Crawler Crane,2026,11,2026-11-01,83.0,,423.0,29.13,,0.0,0:00:00,Not mapped,8.0,233.0
-Ahemdabaad-XCMG Crawler Crane,2026,12,2026-12-01,87.0,,245.0,40.0,,0.0,0:00:00,Not mapped,2.0,80.0
+Ahemdabaad-XCMG Crawler Crane,2026,12,2026-12-01,88.0,,245.0,40.0,,0.0,0:00:00,Not mapped,2.0,80.0
 Ananad-80 Ton XCMG,2026,7,2026-07-01,103.0,,801.0,,,0.0,0:00:00,Not mapped,,
 Ananad-80 Ton XCMG,2026,8,2026-08-01,90.0,,775.0,,,0.0,0:00:00,Not mapped,,
 Ananad-80 Ton XCMG,2026,9,2026-09-01,107.0,,403.0,3.63,,0.0,0:00:00,Not mapped,95.0,345.0
@@ -149,7 +149,7 @@ Kishangarh-Fork Lift-3 Ton,2026,8,2026-08-01,44.0,,75.0,,,0.0,0:00:00,Not mapped
 Kishangarh-Fork Lift-3 Ton,2026,9,2026-09-01,64.0,,66.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Fork Lift-3 Ton,2026,10,2026-10-01,31.0,,69.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Fork Lift-3 Ton,2026,11,2026-11-01,15.0,,,,,0.0,0:00:00,Not mapped,,
-Kishangarh-Fork Lift-3 Ton,2026,12,2026-12-01,2.0,,,,,0.0,0:00:00,Not mapped,,
+Kishangarh-Fork Lift-3 Ton,2026,12,2026-12-01,3.0,,,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Fork Lift-35 Ton,2026,7,2026-07-01,20.0,,,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Fork Lift-35 Ton,2026,8,2026-08-01,13.0,,205.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Fork Lift-35 Ton,2026,9,2026-09-01,8.0,,,,,0.0,0:00:00,Not mapped,,
@@ -161,13 +161,13 @@ Kishangarh-RST-6-2018,2026,8,2026-08-01,194.0,,3160.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-6-2018,2026,9,2026-09-01,188.0,,3000.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-6-2018,2026,10,2026-10-01,152.0,,2531.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-6-2018,2026,11,2026-11-01,164.0,,2600.0,,,0.0,0:00:00,Not mapped,,
-Kishangarh-RST-6-2018,2026,12,2026-12-01,84.0,,1400.0,,,0.0,0:00:00,Not mapped,,
+Kishangarh-RST-6-2018,2026,12,2026-12-01,105.0,,1600.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-7-2018,2026,7,2026-07-01,120.0,,1800.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-7-2018,2026,8,2026-08-01,211.0,,3200.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-7-2018,2026,9,2026-09-01,190.0,,3000.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-7-2018,2026,10,2026-10-01,165.0,,2800.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-RST-7-2018,2026,11,2026-11-01,161.0,,2600.0,,,0.0,0:00:00,Not mapped,,
-Kishangarh-RST-7-2018,2026,12,2026-12-01,73.0,,1165.0,,,0.0,0:00:00,Not mapped,,
+Kishangarh-RST-7-2018,2026,12,2026-12-01,90.0,,1365.0,,,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46-5668,2026,7,2026-07-01,0.0,484.0,200.0,,2.42,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46-5668,2026,8,2026-08-01,0.0,678.0,365.0,,1.86,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46-5668,2026,9,2026-09-01,0.0,572.0,370.0,,1.55,0.0,0:00:00,Not mapped,,
@@ -176,7 +176,7 @@ Kishangarh-Trailer-MH46BF7890-2018,2026,8,2026-08-01,0.0,617.0,400.0,,1.54,0.0,0
 Kishangarh-Trailer-MH46BF7890-2018,2026,9,2026-09-01,0.0,542.0,200.0,,2.71,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46BF7890-2018,2026,10,2026-10-01,0.0,347.0,200.0,,1.74,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46BF7890-2018,2026,11,2026-11-01,0.0,392.0,200.0,,1.96,0.0,0:00:00,Not mapped,,
-Kishangarh-Trailer-MH46BF7890-2018,2026,12,2026-12-01,0.0,189.0,200.0,,0.95,0.0,0:00:00,Not mapped,,
+Kishangarh-Trailer-MH46BF7890-2018,2026,12,2026-12-01,0.0,226.0,200.0,,1.13,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46BF8473-2018,2026,7,2026-07-01,0.0,520.0,200.0,,2.6,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46BF8473-2018,2026,8,2026-08-01,0.0,588.0,400.0,,1.47,0.0,0:00:00,Not mapped,,
 Kishangarh-Trailer-MH46BF8473-2018,2026,9,2026-09-01,0.0,621.0,364.0,,1.71,0.0,0:00:00,Not mapped,,
